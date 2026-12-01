@@ -136,7 +136,7 @@ Built using **Gemini**, **Notepad++**, and **Windows PowerShell** to iterate on 
 ---
 
 ### Guardrails & Failure-Handling Mechanisms
-* **Pre-Inference Input & Security Guardrails (Top of `Core Agent Engine`):** Positioned immediately at the entry point of `answer()` before any data retrieval or model API call happens. It blocks empty, overly short (`<3` chars), or overly long (`>500` chars) inputs with an `INPUT_WARNING`, and intercepts OS/SQL injection attempts (e.g., `rm -rf`, `os.system`, `drop table`, `exfiltrate`) with a deterministic `SECURITY_BLOCK` message at zero LLM latency.
+* **Pre-Inference Input & Security Guardrails (Top of `Core Agent Engine`):** Positioned immediately at the entry point of `answer()` before any data retrieval or model API call happens. It blocks empty, overly short (`<3` chars), or overly long (`>500` chars) inputs with an `INPUT_WARNING`, and intercepts OS/SQL injection attempts (e.g., `rm -rf`, `os.system`, `drop table`, `exfiltrate`) with a `SECURITY_BLOCK` message without LLM latency.
 * **Missing-Parameter & Data Source Fallbacks (Inside `Retrieval & Query Repair` & `Data Ingestion`):** When `build_semantic_context()` cannot match a valid Washington county or city, it tags the context as `LOCATION_NOT_SPECIFIED` so the model asks the user to clarify rather than guessing numbers. Similarly, `load_ev_data()` handles network or API failures gracefully by switching to the local CSV backup without crashing the app.
 
 ---
